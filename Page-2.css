@@ -450,10 +450,10 @@
 }
 
 .u-section-6 .u-gallery-1 {
-  height: 1322px;
-  width: 987px;
+  height: 1367px;
+  width: 1064px;
   grid-gap: 17px;
-  margin: 60px auto;
+  margin: 62px 0 17px auto;
 }
 
 .u-section-6 .u-gallery-inner-1 {
@@ -482,6 +482,7 @@
   }
 
   .u-section-6 .u-gallery-1 {
+    height: 1322px;
     width: 940px;
   }
 
