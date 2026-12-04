@@ -113,13 +113,13 @@
           src: 'assets/vr-tile-square.jpg',
           label: 'Marble square',
           alt: 'VR Architectural Showroom living room scene rendered with large-format white marble square floor tiles in Unity',
-          caption: 'Live tile swap in Unity VR: large-format white marble square tiles.'
+          caption: 'Unity VR living room previewing large-format white marble square tiles.'
         },
         {
           src: 'assets/vr-tile-slate.jpg',
           label: 'Charcoal slate',
           alt: 'VR Architectural Showroom living room scene rendered with dark charcoal slate floor tiles in Unity',
-          caption: 'Live tile swap in Unity VR: dark charcoal slate tiles.'
+          caption: 'Unity VR living room previewing dark charcoal slate tiles.'
         }
       ]
     }
@@ -134,6 +134,7 @@
     var item = gallery.items[index];
     var img = widget.querySelector('.gallery-preview-img');
     var trigger = widget.querySelector('[data-gallery]');
+    var caption = widget.querySelector('[data-gallery-caption]');
     var pills = widget.querySelectorAll('[data-gallery-switch]');
 
     if (img) {
@@ -142,7 +143,10 @@
     }
     if (trigger) {
       trigger.setAttribute('data-index', String(index));
+      trigger.setAttribute('href', item.src);
+      trigger.setAttribute('aria-label', 'Expand ' + gallery.title + ': ' + item.label);
     }
+    if (caption) caption.textContent = item.caption;
     for (var i = 0; i < pills.length; i++) {
       var isActive = Number(pills[i].getAttribute('data-gallery-switch')) === index;
       pills[i].setAttribute('aria-pressed', isActive ? 'true' : 'false');
@@ -176,7 +180,7 @@
   var lbTitle = document.getElementById('lightbox-title');
   var lbCounter = document.getElementById('lightbox-counter');
   var lbCaption = document.getElementById('lightbox-caption');
-  var lbPills = document.getElementById('lightbox-pills');
+  var lbOriginal = document.getElementById('lightbox-original');
   var lbPrev = document.getElementById('lightbox-prev');
   var lbNext = document.getElementById('lightbox-next');
   var lbClose = document.getElementById('lightbox-close');
@@ -198,6 +202,7 @@
       lbImg.setAttribute('alt', item.alt);
     }
     if (lbCaption) lbCaption.textContent = item.caption;
+    if (lbOriginal) lbOriginal.setAttribute('href', item.src);
 
     var hasMultiple = total > 1;
     if (lbPrev) {
@@ -208,27 +213,6 @@
       if (hasMultiple) lbNext.removeAttribute('hidden');
       else lbNext.setAttribute('hidden', '');
     }
-
-    if (lbPills && typeof document.createElement === 'function') {
-      lbPills.innerHTML = '';
-      if (hasMultiple) {
-        for (var i = 0; i < total; i++) {
-          (function (idx) {
-            var pill = document.createElement('button');
-            pill.type = 'button';
-            pill.className = 'gallery-pill' + (idx === activeIndex ? ' is-active' : '');
-            pill.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
-            pill.textContent = gallery.items[idx].label;
-            pill.addEventListener('click', function () {
-              activeIndex = idx;
-              setCardSlide(activeGalleryKey, activeIndex);
-              renderLightbox();
-            });
-            lbPills.appendChild(pill);
-          })(i);
-        }
-      }
-    }
   }
 
   function openLightbox(galleryKey, index, triggerEl) {
@@ -236,19 +220,21 @@
     activeGalleryKey = galleryKey;
     activeIndex = index || 0;
     lastTrigger = triggerEl || null;
-    lightbox.removeAttribute('hidden');
+    renderLightbox();
+    lightbox.showModal();
     if (document.body && document.body.classList) {
       document.body.classList.add('lightbox-open');
     }
-    renderLightbox();
     if (lbClose && typeof lbClose.focus === 'function') {
       lbClose.focus();
     }
   }
 
   function closeLightbox() {
-    if (!lightbox || lightbox.getAttribute('hidden') !== null) return;
-    lightbox.setAttribute('hidden', '');
+    if (lightbox) lightbox.close();
+  }
+
+  function restoreAfterLightbox() {
     if (document.body && document.body.classList) {
       document.body.classList.remove('lightbox-open');
     }
@@ -272,20 +258,23 @@
     var triggers = document.querySelectorAll('[data-gallery]');
     for (var t = 0; t < triggers.length; t++) {
       (function (trigger) {
-        trigger.addEventListener('click', function () {
+        trigger.addEventListener('click', function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
           var key = trigger.getAttribute('data-gallery');
           var idx = Number(trigger.getAttribute('data-index')) || 0;
           openLightbox(key, idx, trigger);
         });
       })(triggers[t]);
     }
-
-    var closeEls = document.querySelectorAll('[data-lightbox-close]');
-    for (var c = 0; c < closeEls.length; c++) {
-      closeEls[c].addEventListener('click', closeLightbox);
-    }
   }
 
+  if (lightbox) {
+    lightbox.addEventListener('close', restoreAfterLightbox);
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbPrev) lbPrev.addEventListener('click', function () { stepLightbox(-1); });
   if (lbNext) lbNext.addEventListener('click', function () { stepLightbox(1); });
@@ -293,12 +282,9 @@
   if (typeof document.addEventListener === 'function') {
     document.addEventListener('keydown', function (event) {
       if (!activeGalleryKey) return;
-      if (event.key === 'Escape') {
-        closeLightbox();
-      } else if (event.key === 'ArrowLeft') {
-        stepLightbox(-1);
-      } else if (event.key === 'ArrowRight') {
-        stepLightbox(1);
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepLightbox(event.key === 'ArrowLeft' ? -1 : 1);
       }
     });
   }
