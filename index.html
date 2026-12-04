@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omar Mohamud — Distributed Systems &amp; AI Infrastructure</title>
-  <meta name="description" content="Omar Mohamud — Software Engineer in Seattle focused on distributed systems, backend infrastructure, and AI platforms.">
-  <meta property="og:title" content="Omar Mohamud — Distributed Systems & AI Infrastructure">
+  <title>Omar Mohamud | Distributed Systems &amp; AI Infrastructure</title>
+  <meta name="description" content="Omar Mohamud | Software Engineer in Seattle focused on distributed systems, backend infrastructure, and AI platforms.">
+  <meta property="og:title" content="Omar Mohamud | Distributed Systems &amp; AI Infrastructure">
   <meta property="og:description" content="Featured projects, open-source builds, and engineering experience.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omarym.github.io/">
+  <link rel="canonical" href="https://omarym.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
-      var saved = localStorage.getItem('om-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
+      try {
+        var saved = localStorage.getItem('om-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        console.warn('Theme preference could not be read; using the default theme.', error);
       }
     })();
   </script>
@@ -58,21 +64,21 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-location">Seattle, WA &mdash; Software Engineer II at Microsoft</p>
-          <h1 class="hero-title">Distributed systems and AI infrastructure built for production scale.</h1>
+          <p class="hero-location">Seattle, WA | Software Engineer II at Microsoft</p>
+          <h1 class="hero-title">Reliable backend systems and tools for engineers.</h1>
           <p class="hero-lead">
-            Software engineer working on large-scale data ingestion, enterprise AI search and connector
-            infrastructure, and cloud backend systems at Microsoft. Outside of work, I build end-to-end
-            AI applications, cloud infrastructure experiments, and interactive software.
+            I build distributed backend services, live Copilot search integrations, and MCP-based developer tools
+            at Microsoft. My work spans production reliability, permission-aware retrieval, and compliance
+            deletion processing. Outside work, I build cloud applications and interactive software.
           </p>
           <div class="hero-links">
-            <a href="#projects" class="btn btn-primary">View projects</a>
-            <a href="#experience" class="btn btn-secondary">Experience</a>
+            <a href="#experience" class="btn btn-primary">View experience</a>
+            <a href="#projects" class="btn btn-secondary">Explore projects</a>
             <a href="https://github.com/OmarYM" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
             <a href="https://linkedin.com/in/omar-mohamud" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
           </div>
@@ -81,21 +87,38 @@
         <aside class="hero-focus" aria-label="Core engineering focus">
           <div class="focus-row">
             <span class="focus-label">Distributed Systems</span>
-            <span class="focus-desc">High-throughput data ingestion, multi-region storage pipelines, and service reliability</span>
+            <span class="focus-desc">Enterprise ingestion, multi-region processing, production on-call, and service reliability</span>
           </div>
           <div class="focus-row">
             <span class="focus-label">AI &amp; Search Infra</span>
-            <span class="focus-desc">RAG pipelines, connector grounding, LLM evaluation workflows, and experimentation</span>
+            <span class="focus-desc">Declarative Agents, live connector search and retrieval, and LLM evaluation analysis</span>
+          </div>
+          <div class="focus-row">
+            <span class="focus-label">Developer Tools</span>
+            <span class="focus-desc">MCP servers, test-environment automation, diagnostics, and extensible service workflows</span>
           </div>
           <div class="focus-row">
             <span class="focus-label">Cloud &amp; Backend</span>
-            <span class="focus-desc">Event-driven microservices, relational &amp; vector storage, and Terraform-managed cloud infra</span>
-          </div>
-          <div class="focus-row">
-            <span class="focus-label">End-to-End Builds</span>
-            <span class="focus-desc">Full-stack web apps, shipped iOS/Android mobile software, and 3D spatial prototypes</span>
+            <span class="focus-desc">Azure in production; GCP, PostgreSQL/pgvector, and Terraform in personal projects</span>
           </div>
         </aside>
+      </div>
+      <div class="container hero-impact">
+        <h2 class="impact-heading">Selected work at Microsoft</h2>
+        <dl class="impact-grid">
+          <div>
+            <dt>10+ teams</dt>
+            <dd>Adopted the AI testing agent and MCP server I built.</dd>
+          </div>
+          <div>
+            <dt>~20 minutes</dt>
+            <dd>Test-environment setup, down from 1-2 days.</dd>
+          </div>
+          <div>
+            <dt>99.9%</dt>
+            <dd>Observed ingestion availability, up from below 95%.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -120,24 +143,24 @@
               <span class="project-year">2026</span>
             </div>
             <p class="project-summary">
-              Full-stack Retrieval-Augmented Generation platform engineered to practice event-driven document
-              ingestion, PostgreSQL <code>pgvector</code> HNSW search, strict per-user isolation, and
-              Terraform-managed GCP infrastructure.
+              A personal retrieval-augmented generation (RAG) application for uploading documents and asking
+              questions with source references. Built to explore asynchronous ingestion, vector retrieval,
+              per-user document access, and reproducible cloud infrastructure.
             </p>
 
             <ul class="project-highlights">
               <li>
-                <strong>Decoupled ingestion:</strong> Uploads via GCS signed URLs trigger Cloud Pub/Sub push webhooks
-                with OIDC verification and idempotent chunk writes (plus inline async mode for local Docker runs).
+                <strong>Asynchronous ingestion:</strong> The API publishes jobs to Cloud Pub/Sub for document
+                processing, with authenticated push delivery. Local runs use in-process asynchronous ingestion.
               </li>
               <li>
-                <strong>Grounded streaming retrieval:</strong> 768-d embeddings indexed with HNSW cosine distance
-                (<code>&lt;=&gt;</code>), streaming Gemini responses over SSE with per-chunk source citations.
+                <strong>Retrieval with sources:</strong> PostgreSQL <code>pgvector</code> finds relevant document
+                chunks; Gemini answers stream over server-sent events alongside retrieved source references.
               </li>
               <li>
-                <strong>Verified eval &amp; CI pipeline:</strong> Reproducible 8-case RAG eval suite
-                (<code>5/5 Hit@5</code>, <code>8/8</code> citation resolution, <code>PASS</code> user isolation)
-                and GitHub Actions CI covering Vitest tests, builds, and <code>terraform validate</code>.
+                <strong>Tests and trade-offs:</strong> GitHub Actions checks tests, builds, and Terraform validation.
+                The repository documents an eight-case retrieval, citation, and isolation sanity check, not a
+                broad quality benchmark.
               </li>
             </ul>
 
@@ -154,6 +177,7 @@
             <div class="project-actions">
               <a href="https://github.com/OmarYM/gcp-rag-playground" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View source on GitHub</a>
               <a href="https://github.com/OmarYM/gcp-rag-playground/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Architecture doc</a>
+              <a href="https://github.com/OmarYM/gcp-rag-playground#tests-and-evaluation" target="_blank" rel="noopener noreferrer" class="text-link">Tests &amp; evaluation</a>
             </div>
           </div>
 
@@ -169,10 +193,14 @@
                 src="assets/gcp-rag-playground.png"
                 alt="Screenshot of the GCP RAG Playground interface showing document ingestion, chunking configuration, and streaming chat with source citations"
                 loading="lazy"
+                decoding="async"
+                width="1024"
+                height="640"
               >
             </div>
             <figcaption>
-              Live UI capture from <code>gcp-rag-playground</code>. Cloud demo is spun down to avoid idle Cloud SQL charges; runs locally via Docker Compose.
+              Screenshot from the project. The hosted demo is retired to avoid ongoing cloud costs.
+              Local setup uses Docker Compose and requires a Gemini API key.
             </figcaption>
           </figure>
         </article>
@@ -183,23 +211,19 @@
           <article class="project-card">
             <div class="project-header-line">
               <h3 class="project-title">ScheduleTime</h3>
-              <span class="project-year">Shipped &middot; iOS &amp; Android</span>
+              <span class="project-year">Mobile app &middot; Flutter</span>
             </div>
             <p class="project-summary">
-              Cross-platform student scheduling mobile app built end-to-end and published to both the Apple App Store
-              and Google Play Store. Helps students organize recurring weekly class timetables and coursework workflows
-              from a single lightweight interface.
+              A student scheduling app I built and previously published on iOS and Android. It helps students
+              organize recurring weekly classes. The store listings are no longer available; the source remains public.
             </p>
             <div class="tag-list">
               <span class="tag">Flutter</span>
               <span class="tag">Dart</span>
               <span class="tag">Mobile UX</span>
-              <span class="tag">App Store &amp; Play Store</span>
             </div>
             <div class="project-links-inline">
               <a href="https://github.com/OmarYM/ScheduleTime" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a>
-              <a href="https://apps.apple.com/ca/app/schedule-time/id1523404626" target="_blank" rel="noopener noreferrer" class="text-link">App Store</a>
-              <a href="https://play.google.com/store/apps/details?id=com.Fidapps.ScheduleTime" target="_blank" rel="noopener noreferrer" class="text-link">Google Play</a>
             </div>
           </article>
 
@@ -210,19 +234,18 @@
               <span class="project-year">3D / Spatial Prototype</span>
             </div>
             <p class="project-summary">
-              Interactive stereoscopic virtual reality tile showroom built as a two-person engineering capstone at
-              York University&rsquo;s Lassonde School of Engineering. Configured Unity&rsquo;s Universal Render Pipeline
-              (URP) and SteamVR (OpenVR) for low-latency headset telemetry, physics grabbing, and spatial teleportation.
+              A two-person Unity/C# tile-showroom capstone at York University. I built most of the core prototype,
+              including project setup, SteamVR integration, and tile-placement interactions. My teammate focused
+              on the UI and buttons.
             </p>
             <div class="tag-list">
               <span class="tag">Unity</span>
               <span class="tag">C#</span>
-              <span class="tag">SteamVR / OpenVR</span>
-              <span class="tag">URP Rendering</span>
+              <span class="tag">SteamVR</span>
             </div>
             <div class="project-links-inline">
               <a href="https://github.com/OmarYM/Virtual-Showroom" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a>
-              <span class="muted-label">ENG 4000 Capstone &mdash; York University</span>
+              <span class="muted-label">ENG 4000 Capstone | York University</span>
             </div>
           </article>
         </div>
@@ -237,32 +260,38 @@
           <div class="timeline">
             <div class="timeline-item">
               <div class="timeline-meta">Sept 2022 &ndash; Present</div>
-              <h3 class="timeline-role">Software Engineer II &mdash; Microsoft</h3>
+              <h3 class="timeline-role">Software Engineer II | Microsoft</h3>
               <p class="timeline-loc">Redmond, WA</p>
               <p class="timeline-desc">
-                Building large-scale distributed backend systems for enterprise AI and search. Day-to-day work spans
-                high-throughput data ingestion pipelines, data compliance and governance, enterprise connector
-                integration, A/B experimentation, and automated testing and LLM evaluation tooling in C# and Python.
+                Building C# backend services and Copilot search integrations, with Python tooling for evaluation
+                analysis. My work includes live query-path operations, production incident response, and staged rollouts.
               </p>
+              <ul class="timeline-highlights">
+                <li>Built an MCP server and AI testing agent used by 10+ teams, with extensible setup, diagnostic, and functional-test workflows.</li>
+                <li>Contributed to the original SharePoint/Copilot Declarative Agents implementation, integrating live search and retrieval with the orchestrator.</li>
+                <li>Raised observed ingestion availability from below 95% to 99.9% through service fixes, throttling, partner-team remediation, and monitoring. This metric is 2xx / (2xx + 5xx).</li>
+                <li>Implemented multi-region deletion reconciliation supporting a 28-day requirement, and integrated existing Information Barrier policies into search security trimming.</li>
+              </ul>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-meta">Sept 2021 &ndash; Aug 2022</div>
-              <h3 class="timeline-role">Software Developer &mdash; Tata Consultancy Services</h3>
-              <p class="timeline-loc">Toronto, ON</p>
+              <h3 class="timeline-role">Software Developer | Bank of Montreal</h3>
+              <p class="timeline-loc">Contract &middot; Toronto, ON</p>
               <p class="timeline-desc">
-                Developed and maintained Java backend microservices for high-volume financial and banking platforms,
-                focusing on API performance, authentication security upgrades, and production reliability.
+                Implemented login-time bcrypt credential migration using versioned storage in Java backend services,
+                working with QA to validate migration without forced password resets for active users. Added shared
+                caching and incremental updates for market-chart data.
               </p>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-meta">2017 &ndash; 2021</div>
-              <h3 class="timeline-role">BEng, Computer Engineering &mdash; York University</h3>
+              <h3 class="timeline-role">BEng, Computer Engineering | York University</h3>
               <p class="timeline-loc">Toronto, ON</p>
               <p class="timeline-desc">
-                Lassonde School of Engineering. Volunteered as a physics study leader and traveled to Somalia to run
-                hands-on foundational computer literacy workshops for local youth.
+                Lassonde School of Engineering. Coursework included C-based sensor and robotics projects and a
+                basic CPU implemented on an FPGA in Verilog.
               </p>
             </div>
           </div>
@@ -273,7 +302,7 @@
           <dl class="stack-list">
             <div class="stack-group">
               <dt>Languages</dt>
-              <dd>C#, Python, Java, HTML, JS, TypeScript, SQL</dd>
+              <dd>C# (primary production backend), Python (evaluation and automation), Java; TypeScript, JavaScript, HTML, SQL</dd>
             </div>
             <div class="stack-group">
               <dt>Distributed Systems</dt>
@@ -281,11 +310,15 @@
             </div>
             <div class="stack-group">
               <dt>AI &amp; Evaluation</dt>
-              <dd>RAG pipelines, semantic chunking, enterprise search grounding, LLM evaluations, and experimentation</dd>
+              <dd>MCP, Declarative Agents, enterprise search, semantic chunking, and LLM evaluation analysis</dd>
             </div>
             <div class="stack-group">
-              <dt>Cloud &amp; Data</dt>
-              <dd>Azure, Google Cloud (Cloud Run, Pub/Sub, Cloud SQL, GCS), PostgreSQL (pgvector), Terraform, Docker</dd>
+              <dt>Production Cloud</dt>
+              <dd>Azure, distributed service integrations, Kusto monitoring, and production on-call</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Personal Project Stack</dt>
+              <dd>Google Cloud (Cloud Run, Pub/Sub, Cloud SQL, GCS), PostgreSQL/pgvector, Terraform, Docker, React</dd>
             </div>
           </dl>
         </aside>
@@ -306,6 +339,7 @@
           <button id="copy-email" type="button" class="btn btn-secondary" data-email="omar.yaxya@gmail.com">Copy email</button>
           <a href="https://github.com/OmarYM" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
           <a href="https://linkedin.com/in/omar-mohamud" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
       </div>
     </section>
@@ -313,8 +347,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Omar Mohamud &mdash; Seattle, WA</span>
-      <span>Built for GitHub Pages (omarym.github.io)</span>
+      <span>Omar Mohamud | Seattle, WA</span>
+      <a href="https://github.com/OmarYM/omarym.github.io" target="_blank" rel="noopener noreferrer" class="text-link">Site source</a>
     </div>
   </footer>
 
