@@ -1,91 +1,322 @@
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="description" content="HTTrack is an easy-to-use website mirror utility. It allows you to download a World Wide website from the Internet to a local directory,building recursively all structures, getting html, images, and other files from the server to your computer. Links are rebuiltrelatively so that you can freely browse to the local site (works with any browser). You can mirror several sites together so that you can jump from one toanother. You can, also, update an existing mirror site, or resume an interrupted download. The robot is fully configurable, with an integrated help" />
-	<meta name="keywords" content="httrack, HTTRACK, HTTrack, winhttrack, WINHTTRACK, WinHTTrack, offline browser, web mirror utility, aspirateur web, surf offline, web capture, www mirror utility, browse offline, local  site builder, website mirroring, aspirateur www, internet grabber, capture de site web, internet tool, hors connexion, unix, dos, windows 95, windows 98, solaris, ibm580, AIX 4.0, HTS, HTGet, web aspirator, web aspirateur, libre, GPL, GNU, free software" />
-	<title>Local index - HTTrack Website Copier</title>
-  <!-- Mirror and index made by HTTrack Website Copier/3.49-2 [XR&CO'2014] -->
-	<style type="text/css">
-	<!--
-
-body {
-	margin: 0;  padding: 0;  margin-bottom: 15px;  margin-top: 8px;
-	background: #ffffff;
-}
-body, td {
-	font: 14px "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
-	}
-
-#subTitle {
-	background: #000;  color: #fff;  padding: 4px;  font-weight: bold; 
-	}
-
-#siteNavigation a, #siteNavigation .current {
-	font-weight: bold;  color: #448;
-	}
-#siteNavigation a:link    { text-decoration: none; }
-#siteNavigation a:visited { text-decoration: none; }
-
-#siteNavigation .current { background-color: #ccd; }
-
-#siteNavigation a:hover   { text-decoration: none;  background-color: #fff;  color: #000; }
-#siteNavigation a:active  { text-decoration: none;  background-color: #ccc; }
-
-
-a:link    { text-decoration: underline;  color: #00f; }
-a:visited { text-decoration: underline;  color: #000; }
-a:hover   { text-decoration: underline;  color: #c00; }
-a:active  { text-decoration: underline; }
-
-#pageContent {
-	clear: both;
-	border-bottom: 6px solid #000;
-	padding: 10px;  padding-top: 20px;
-	line-height: 1.65em;
-	background-image: url(backblue.gif);
-	background-repeat: no-repeat;
-	background-position: top right;
-	}
-
-#pageContent, #siteNavigation {
-	background-color: #ccd;
-	}
-
-
-.imgLeft  { float: left;   margin-right: 10px;  margin-bottom: 10px; }
-.imgRight { float: right;  margin-left: 10px;   margin-bottom: 10px; }
-
-hr { height: 1px;  color: #000;  background-color: #000;  margin-bottom: 15px; }
-
-h1 { margin: 0;  font-weight: bold;  font-size: 2em; }
-h2 { margin: 0;  font-weight: bold;  font-size: 1.6em; }
-h3 { margin: 0;  font-weight: bold;  font-size: 1.3em; }
-h4 { margin: 0;  font-weight: bold;  font-size: 1.18em; }
-
-.blak { background-color: #000; }
-.hide { display: none; }
-.tableWidth { min-width: 400px; }
-
-.tblRegular       { border-collapse: collapse; }
-.tblRegular td    { padding: 6px;  background-image: url(fade.gif);  border: 2px solid #99c; }
-.tblHeaderColor, .tblHeaderColor td { background: #99c; }
-.tblNoBorder td   { border: 0; }
-
-
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar Mohamud — Distributed Systems &amp; AI Infrastructure</title>
+  <meta name="description" content="Omar Mohamud — Software Engineer in Seattle focused on distributed systems, backend infrastructure, and AI platforms.">
+  <meta property="og:title" content="Omar Mohamud — Distributed Systems & AI Infrastructure">
+  <meta property="og:description" content="Featured projects, open-source builds, and engineering experience.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('om-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-</HEAD>
-<BODY>
-	<meta HTTP-EQUIV="Refresh" CONTENT="0; URL=portfolio/OM.html">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Omar Mohamud home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Omar Mohamud</span>
+      </a>
 
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Toggle light and dark theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-location">Seattle, WA &mdash; Software Engineer II at Microsoft</p>
+          <h1 class="hero-title">Distributed systems and AI infrastructure built for production scale.</h1>
+          <p class="hero-lead">
+            Software engineer working on large-scale data ingestion, enterprise AI search and connector
+            infrastructure, and cloud backend systems at Microsoft. Outside of work, I build end-to-end
+            AI applications, cloud infrastructure experiments, and interactive software.
+          </p>
+          <div class="hero-links">
+            <a href="#projects" class="btn btn-primary">View projects</a>
+            <a href="#experience" class="btn btn-secondary">Experience</a>
+            <a href="https://github.com/OmarYM" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+            <a href="https://linkedin.com/in/omar-mohamud" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="hero-focus" aria-label="Core engineering focus">
+          <div class="focus-row">
+            <span class="focus-label">Distributed Systems</span>
+            <span class="focus-desc">High-throughput data ingestion, multi-region storage pipelines, and service reliability</span>
+          </div>
+          <div class="focus-row">
+            <span class="focus-label">AI &amp; Search Infra</span>
+            <span class="focus-desc">RAG pipelines, connector grounding, LLM evaluation workflows, and experimentation</span>
+          </div>
+          <div class="focus-row">
+            <span class="focus-label">Cloud &amp; Backend</span>
+            <span class="focus-desc">Event-driven microservices, relational &amp; vector storage, and Terraform-managed cloud infra</span>
+          </div>
+          <div class="focus-row">
+            <span class="focus-label">End-to-End Builds</span>
+            <span class="focus-desc">Full-stack web apps, shipped iOS/Android mobile software, and 3D spatial prototypes</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Open-Source & Shipped Projects -->
+    <section id="projects" class="section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured projects</h2>
+            <p class="section-subtitle">
+              Public repositories and shipped builds spanning cloud RAG architecture, mobile apps, and 3D spatial computing.
+            </p>
+          </div>
+          <a href="https://github.com/OmarYM?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">All GitHub repositories</a>
+        </div>
+
+        <!-- Hero Project: gcp-rag-playground -->
+        <article class="project-hero">
+          <div class="project-hero-content">
+            <div class="project-header-line">
+              <h3 class="project-title">GCP RAG Playground</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p class="project-summary">
+              Full-stack Retrieval-Augmented Generation platform engineered to practice event-driven document
+              ingestion, PostgreSQL <code>pgvector</code> HNSW search, strict per-user isolation, and
+              Terraform-managed GCP infrastructure.
+            </p>
+
+            <ul class="project-highlights">
+              <li>
+                <strong>Decoupled ingestion:</strong> Uploads via GCS signed URLs trigger Cloud Pub/Sub push webhooks
+                with OIDC verification and idempotent chunk writes (plus inline async mode for local Docker runs).
+              </li>
+              <li>
+                <strong>Grounded streaming retrieval:</strong> 768-d embeddings indexed with HNSW cosine distance
+                (<code>&lt;=&gt;</code>), streaming Gemini responses over SSE with per-chunk source citations.
+              </li>
+              <li>
+                <strong>Verified eval &amp; CI pipeline:</strong> Reproducible 8-case RAG eval suite
+                (<code>5/5 Hit@5</code>, <code>8/8</code> citation resolution, <code>PASS</code> user isolation)
+                and GitHub Actions CI covering Vitest tests, builds, and <code>terraform validate</code>.
+              </li>
+            </ul>
+
+            <div class="tag-list" aria-label="Technologies used">
+              <span class="tag">React</span>
+              <span class="tag">Node.js / Express</span>
+              <span class="tag">PostgreSQL + pgvector</span>
+              <span class="tag">Cloud Pub/Sub</span>
+              <span class="tag">Terraform</span>
+              <span class="tag">Gemini / Vertex AI</span>
+              <span class="tag">Docker</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/OmarYM/gcp-rag-playground" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View source on GitHub</a>
+              <a href="https://github.com/OmarYM/gcp-rag-playground/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Architecture doc</a>
+            </div>
+          </div>
+
+          <figure class="project-hero-media">
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="browser-url">github.com/OmarYM/gcp-rag-playground</span>
+              </div>
+              <img
+                src="assets/gcp-rag-playground.png"
+                alt="Screenshot of the GCP RAG Playground interface showing document ingestion, chunking configuration, and streaming chat with source citations"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              Live UI capture from <code>gcp-rag-playground</code>. Cloud demo is spun down to avoid idle Cloud SQL charges; runs locally via Docker Compose.
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- Secondary Projects Grid -->
+        <div class="projects-secondary" id="secondary-projects">
+          <!-- ScheduleTime -->
+          <article class="project-card">
+            <div class="project-header-line">
+              <h3 class="project-title">ScheduleTime</h3>
+              <span class="project-year">Shipped &middot; iOS &amp; Android</span>
+            </div>
+            <p class="project-summary">
+              Cross-platform student scheduling mobile app built end-to-end and published to both the Apple App Store
+              and Google Play Store. Helps students organize recurring weekly class timetables and coursework workflows
+              from a single lightweight interface.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Flutter</span>
+              <span class="tag">Dart</span>
+              <span class="tag">Mobile UX</span>
+              <span class="tag">App Store &amp; Play Store</span>
+            </div>
+            <div class="project-links-inline">
+              <a href="https://github.com/OmarYM/ScheduleTime" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a>
+              <a href="https://apps.apple.com/ca/app/schedule-time/id1523404626" target="_blank" rel="noopener noreferrer" class="text-link">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.Fidapps.ScheduleTime" target="_blank" rel="noopener noreferrer" class="text-link">Google Play</a>
+            </div>
+          </article>
+
+          <!-- VR Architectural Showroom -->
+          <article class="project-card">
+            <div class="project-header-line">
+              <h3 class="project-title">VR Architectural Showroom</h3>
+              <span class="project-year">3D / Spatial Prototype</span>
+            </div>
+            <p class="project-summary">
+              Interactive stereoscopic virtual reality tile showroom built as a two-person engineering capstone at
+              York University&rsquo;s Lassonde School of Engineering. Configured Unity&rsquo;s Universal Render Pipeline
+              (URP) and SteamVR (OpenVR) for low-latency headset telemetry, physics grabbing, and spatial teleportation.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Unity</span>
+              <span class="tag">C#</span>
+              <span class="tag">SteamVR / OpenVR</span>
+              <span class="tag">URP Rendering</span>
+            </div>
+            <div class="project-links-inline">
+              <span class="muted-label">ENG 4000 Capstone &mdash; York University</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Technical Stack -->
+    <section id="experience" class="section section-bordered">
+      <div class="container experience-layout">
+        <div class="experience-column">
+          <h2 class="section-title">Experience</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">Sept 2022 &ndash; Present</div>
+              <h3 class="timeline-role">Software Engineer II &mdash; Microsoft</h3>
+              <p class="timeline-loc">Redmond, WA</p>
+              <p class="timeline-desc">
+                Building large-scale distributed backend systems for enterprise AI and search. Day-to-day work spans
+                high-throughput data ingestion pipelines, data compliance and governance, enterprise connector
+                integration, A/B experimentation, and automated testing and LLM evaluation tooling in C# and Python.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">Sept 2021 &ndash; Aug 2022</div>
+              <h3 class="timeline-role">Software Developer &mdash; Tata Consultancy Services</h3>
+              <p class="timeline-loc">Toronto, ON</p>
+              <p class="timeline-desc">
+                Developed and maintained Java backend microservices for high-volume financial and banking platforms,
+                focusing on API performance, authentication security upgrades, and production reliability.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2017 &ndash; 2021</div>
+              <h3 class="timeline-role">BEng, Computer Engineering &mdash; York University</h3>
+              <p class="timeline-loc">Toronto, ON</p>
+              <p class="timeline-desc">
+                Lassonde School of Engineering. Volunteered as a physics study leader and traveled to Somalia to run
+                hands-on foundational computer literacy workshops for local youth.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="skills-column">
+          <h2 class="section-title">Technical stack</h2>
+          <dl class="stack-list">
+            <div class="stack-group">
+              <dt>Languages</dt>
+              <dd>C#, Python, Java, HTML, JS, TypeScript, SQL</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Distributed Systems</dt>
+              <dd>High-throughput ingestion, multi-region storage, data compliance, observability, and service reliability</dd>
+            </div>
+            <div class="stack-group">
+              <dt>AI &amp; Evaluation</dt>
+              <dd>RAG pipelines, semantic chunking, enterprise search grounding, LLM evaluations, and experimentation</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Cloud &amp; Data</dt>
+              <dd>Azure, Google Cloud (Cloud Run, Pub/Sub, Cloud SQL, GCS), PostgreSQL (pgvector), Terraform, Docker</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-bordered contact-section">
+      <div class="container contact-inner">
+        <div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            Based in Seattle, WA. Open to connecting on distributed systems, AI infrastructure, and engineering opportunities.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:omar.yaxya@gmail.com" class="btn btn-primary">Email omar.yaxya@gmail.com</a>
+          <button id="copy-email" type="button" class="btn btn-secondary" data-email="omar.yaxya@gmail.com">Copy email</button>
+          <a href="https://github.com/OmarYM" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+          <a href="https://linkedin.com/in/omar-mohamud" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Omar Mohamud &mdash; Seattle, WA</span>
+      <span>Built for GitHub Pages (omarym.github.io)</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
-
 </html>
-
-
