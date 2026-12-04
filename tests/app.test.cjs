@@ -128,3 +128,114 @@ test('browsers without clipboard support show an actionable message', async () =
   assert.equal(app.copy.disabled, false);
   assert.equal(app.timers.length, 0);
 });
+
+test('inline gallery switchers update preview image and lightbox cycles through slides', () => {
+  function makeEl(attrs = {}, text = '') {
+    const classes = new Set();
+    return {
+      attributes: { ...attrs },
+      textContent: text,
+      innerHTML: '',
+      children: [],
+      listeners: {},
+      focused: false,
+      classList: {
+        add(c) { classes.add(c); },
+        remove(c) { classes.delete(c); },
+        toggle(c, force) { if (force) classes.add(c); else classes.delete(c); },
+        contains(c) { return classes.has(c); },
+      },
+      getAttribute(n) { return Object.prototype.hasOwnProperty.call(this.attributes, n) ? this.attributes[n] : null; },
+      setAttribute(n, v) { this.attributes[n] = v; },
+      removeAttribute(n) { delete this.attributes[n]; },
+      addEventListener(n, cb) { this.listeners[n] = cb; },
+      appendChild(child) { this.children.push(child); },
+      focus() { this.focused = true; },
+    };
+  }
+
+  const documentRoot = makeEl({ 'data-theme': 'dark' });
+  const body = makeEl();
+  const vrImg = makeEl({ src: 'assets/vr-tile-plank.jpg', alt: '' });
+  const vrTrigger = makeEl({ 'data-gallery': 'vr', 'data-index': '0' });
+  const vrPills = [
+    makeEl({ 'data-gallery-switch': '0', 'aria-pressed': 'true' }),
+    makeEl({ 'data-gallery-switch': '1', 'aria-pressed': 'false' }),
+    makeEl({ 'data-gallery-switch': '2', 'aria-pressed': 'false' }),
+  ];
+  const vrWidget = makeEl({ 'data-gallery-widget': 'vr' });
+  vrWidget.querySelector = sel => (sel === '.gallery-preview-img' ? vrImg : sel === '[data-gallery]' ? vrTrigger : null);
+  vrWidget.querySelectorAll = sel => (sel === '[data-gallery-switch]' ? vrPills : []);
+
+  const lightbox = makeEl({ hidden: '' });
+  const lbImg = makeEl();
+  const lbTitle = makeEl();
+  const lbCounter = makeEl();
+  const lbCaption = makeEl();
+  const lbPills = makeEl();
+  const lbPrev = makeEl();
+  const lbNext = makeEl();
+  const lbClose = makeEl();
+  const docListeners = {};
+
+  const byId = {
+    lightbox,
+    'lightbox-img': lbImg,
+    'lightbox-title': lbTitle,
+    'lightbox-counter': lbCounter,
+    'lightbox-caption': lbCaption,
+    'lightbox-pills': lbPills,
+    'lightbox-prev': lbPrev,
+    'lightbox-next': lbNext,
+    'lightbox-close': lbClose,
+  };
+
+  const context = vm.createContext({
+    document: {
+      documentElement: documentRoot,
+      body,
+      getElementById: id => byId[id] ?? null,
+      querySelector: sel => (sel === '[data-gallery-widget="vr"]' ? vrWidget : null),
+      querySelectorAll: sel => {
+        if (sel === '[data-gallery-widget]') return [vrWidget];
+        if (sel === '[data-gallery]') return [vrTrigger];
+        if (sel === '[data-lightbox-close]') return [];
+        return [];
+      },
+      createElement: () => makeEl(),
+      addEventListener: (name, cb) => { docListeners[name] = cb; },
+    },
+    navigator: {},
+    localStorage: { getItem: () => null, setItem: () => {} },
+    console: { warn: () => {}, error: () => {} },
+    setTimeout: () => {},
+  });
+
+  vm.runInContext(app, context);
+
+  // Switch inline VR pill to Marble square (index 1)
+  vrPills[1].listeners.click();
+  assert.equal(vrImg.getAttribute('src'), 'assets/vr-tile-square.jpg');
+  assert.equal(vrTrigger.getAttribute('data-index'), '1');
+  assert.equal(vrPills[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(vrPills[0].getAttribute('aria-pressed'), 'false');
+
+  // Open lightbox from VR trigger at active index (1)
+  vrTrigger.listeners.click();
+  assert.equal(lightbox.getAttribute('hidden'), null);
+  assert.equal(lbTitle.textContent, 'VR Architectural Showroom');
+  assert.equal(lbCounter.textContent, '2 / 3');
+  assert.equal(lbImg.getAttribute('src'), 'assets/vr-tile-square.jpg');
+  assert.equal(lbClose.focused, true);
+
+  // Step right via ArrowRight key -> Charcoal slate (index 2)
+  docListeners.keydown({ key: 'ArrowRight' });
+  assert.equal(lbCounter.textContent, '3 / 3');
+  assert.equal(lbImg.getAttribute('src'), 'assets/vr-tile-slate.jpg');
+  assert.equal(vrImg.getAttribute('src'), 'assets/vr-tile-slate.jpg');
+
+  // Close via Escape key and verify focus returns to trigger
+  docListeners.keydown({ key: 'Escape' });
+  assert.equal(lightbox.getAttribute('hidden'), '');
+  assert.equal(vrTrigger.focused, true);
+});

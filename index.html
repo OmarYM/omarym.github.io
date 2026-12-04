@@ -189,14 +189,23 @@
                 <span class="dot"></span>
                 <span class="browser-url">github.com/OmarYM/gcp-rag-playground</span>
               </div>
-              <img
-                src="assets/gcp-rag-playground.png"
-                alt="Screenshot of the GCP RAG Playground interface showing document ingestion, chunking configuration, and streaming chat with source citations"
-                loading="lazy"
-                decoding="async"
-                width="1024"
-                height="640"
+              <button
+                type="button"
+                class="media-zoom-trigger"
+                data-gallery="rag"
+                data-index="0"
+                aria-label="Expand GCP RAG Playground screenshot"
               >
+                <img
+                  src="assets/gcp-rag-playground.png"
+                  alt="Screenshot of the GCP RAG Playground interface showing document ingestion, chunking configuration, and streaming chat with source citations"
+                  loading="lazy"
+                  decoding="async"
+                  width="1024"
+                  height="640"
+                >
+                <span class="zoom-hint" aria-hidden="true">Expand</span>
+              </button>
             </div>
             <figcaption>
               Screenshot from the project. The hosted demo is retired to avoid ongoing cloud costs.
@@ -208,7 +217,30 @@
         <!-- Secondary Projects Grid -->
         <div class="projects-secondary" id="secondary-projects">
           <!-- ScheduleTime -->
-          <article class="project-card">
+          <article class="project-card" data-gallery-widget="scheduletime">
+            <div class="project-media-block">
+              <button
+                type="button"
+                class="media-zoom-trigger project-media-stage project-media-phone"
+                data-gallery="scheduletime"
+                data-index="0"
+                aria-label="Expand ScheduleTime screenshot"
+              >
+                <img
+                  class="gallery-preview-img phone-preview-img"
+                  src="assets/scheduletime-timetable.jpg"
+                  alt="ScheduleTime Flutter app daily class timetable screen showing Friday lectures and labs"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="zoom-hint" aria-hidden="true">Expand</span>
+              </button>
+              <div class="gallery-switcher" role="group" aria-label="ScheduleTime screens">
+                <button type="button" class="gallery-pill is-active" data-gallery-switch="0" aria-pressed="true">Timetable</button>
+                <button type="button" class="gallery-pill" data-gallery-switch="1" aria-pressed="false">Courses</button>
+                <button type="button" class="gallery-pill" data-gallery-switch="2" aria-pressed="false">Study timer</button>
+              </div>
+            </div>
             <div class="project-header-line">
               <h3 class="project-title">ScheduleTime</h3>
               <span class="project-year">Mobile app &middot; Flutter</span>
@@ -228,7 +260,30 @@
           </article>
 
           <!-- VR Architectural Showroom -->
-          <article class="project-card">
+          <article class="project-card" data-gallery-widget="vr">
+            <div class="project-media-block">
+              <button
+                type="button"
+                class="media-zoom-trigger project-media-stage project-media-wide"
+                data-gallery="vr"
+                data-index="0"
+                aria-label="Expand VR Architectural Showroom screenshot"
+              >
+                <img
+                  class="gallery-preview-img vr-preview-img"
+                  src="assets/vr-tile-plank.jpg"
+                  alt="VR Architectural Showroom living room scene rendered with light plank floor tiles in Unity"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="zoom-hint" aria-hidden="true">Expand</span>
+              </button>
+              <div class="gallery-switcher" role="group" aria-label="VR showroom floor tile presets">
+                <button type="button" class="gallery-pill is-active" data-gallery-switch="0" aria-pressed="true">Plank</button>
+                <button type="button" class="gallery-pill" data-gallery-switch="1" aria-pressed="false">Marble square</button>
+                <button type="button" class="gallery-pill" data-gallery-switch="2" aria-pressed="false">Charcoal slate</button>
+              </div>
+            </div>
             <div class="project-header-line">
               <h3 class="project-title">VR Architectural Showroom</h3>
               <span class="project-year">3D / Spatial Prototype</span>
@@ -351,6 +406,31 @@
       <a href="https://github.com/OmarYM/omarym.github.io" target="_blank" rel="noopener noreferrer" class="text-link">Site source</a>
     </div>
   </footer>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <div class="lightbox-heading">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
+        </div>
+        <button id="lightbox-close" type="button" class="lightbox-btn" aria-label="Close enlarged image">Close</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">Prev</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="">
+        <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next" aria-label="Next image">Next</button>
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div id="lightbox-pills" class="lightbox-pills" role="group" aria-label="Select image"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
