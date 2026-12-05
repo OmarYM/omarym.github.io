@@ -3,13 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omar Mohamud | Distributed Systems &amp; AI Infrastructure</title>
-  <meta name="description" content="Software Engineer II at Microsoft building live Copilot search, reliable distributed services, and MCP developer tools adopted by 10+ teams.">
-  <meta property="og:title" content="Omar Mohamud | Distributed Systems &amp; AI Infrastructure">
-  <meta property="og:description" content="Live Copilot search, MCP tools adopted by 10+ teams, and measurable improvements to production reliability. Engineering work by Omar Mohamud.">
+  <title>Omar Mohamud | Backend &amp; AI Platform Engineer</title>
+  <meta name="description" content="Software Engineer II at Microsoft working on Copilot connector search and retrieval, production reliability, and developer tools used by 10+ teams.">
+  <meta property="og:title" content="Omar Mohamud | Backend &amp; AI Platform Engineer">
+  <meta property="og:description" content="Software Engineer II at Microsoft working on Copilot connector search and retrieval, production reliability, and developer tools used by 10+ teams.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://omarym.github.io/">
+  <meta property="og:image" content="https://omarym.github.io/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Mohamud, Software Engineer II at Microsoft. Backend systems. AI retrieval. Developer tools. Includes selected Microsoft engineering metrics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omar Mohamud | Backend &amp; AI Platform Engineer">
+  <meta name="twitter:description" content="Software Engineer II at Microsoft working on Copilot connector search and retrieval, production reliability, and developer tools used by 10+ teams.">
+  <meta name="twitter:image" content="https://omarym.github.io/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="Omar Mohamud, Software Engineer II at Microsoft. Backend systems. AI retrieval. Developer tools. Includes selected Microsoft engineering metrics.">
   <link rel="canonical" href="https://omarym.github.io/">
+  <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 64x64">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,8 +50,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -73,10 +85,10 @@
             <span class="hero-role">Software Engineer II at Microsoft</span>
             <span>Seattle, WA</span>
           </p>
-          <h1 class="hero-title">I build search <span>for Copilot.</span></h1>
+          <h1 class="hero-title">I build reliable backend systems <span>for AI products.</span></h1>
           <p class="hero-lead">
-            At Microsoft, I build live search and retrieval for Copilot, improve production reliability,
-            and create MCP tools used by 10+ teams.
+            At Microsoft, I work on live search and retrieval for Copilot connectors and keep those services
+            running in production. I also built an AI testing agent and MCP server that other teams use.
           </p>
           <div class="hero-links">
             <a href="#experience" class="btn btn-primary">View experience <span aria-hidden="true">&rarr;</span></a>
@@ -95,7 +107,7 @@
             </div>
             <div>
               <dt><span class="impact-before">1&ndash;2 days</span> <span class="impact-arrow">&rarr;</span> <span>~20 min</span></dt>
-              <dd>Test-environment setup.</dd>
+              <dd>Test-environment setup with those tools.</dd>
             </div>
             <div>
               <dt><span class="impact-before">&lt;95%</span> <span class="impact-arrow">&rarr;</span> <span>99.9%</span></dt>
@@ -106,14 +118,87 @@
       </div>
     </section>
 
-    <!-- Featured Open-Source & Shipped Projects -->
+    <!-- Experience & Technical Stack -->
+    <section id="experience" class="section section-bordered">
+      <div class="container experience-layout">
+        <div class="experience-column">
+          <h2 class="section-title">Experience</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-meta">Sept 2022 &ndash; Present</div>
+              <h3 class="timeline-role">Software Engineer II | Microsoft</h3>
+              <p class="timeline-loc">Redmond, WA</p>
+              <p class="timeline-desc">
+                I build C# backend services for Copilot connector search and retrieval, plus Python tooling for
+                evaluation analysis.
+              </p>
+              <ul class="timeline-highlights">
+                <li>Work on the live connector search query path, including latency, timeouts, retries, caching, staged rollouts, and production on-call.</li>
+                <li>Built an AI testing agent and MCP server used by 10+ teams for environment setup, diagnostics, and functional tests, cutting setup from 1&ndash;2 days to about 20 minutes.</li>
+                <li>Implemented live search and retrieval integration with the Copilot orchestrator for the original SharePoint/Copilot Declarative Agents release.</li>
+                <li>Raised observed ingestion availability, measured as 2xx &divide; (2xx + 5xx), from below 95% to 99.9% through service fixes, throttling, monitoring, and work with partner teams.</li>
+                <li>Built multi-region deletion reconciliation to meet a 28-day compliance deletion requirement, and added Information Barrier checks to search permission trimming using the existing policy framework.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">Sept 2021 &ndash; Aug 2022</div>
+              <h3 class="timeline-role">Software Developer | Bank of Montreal</h3>
+              <p class="timeline-loc">Contract &middot; Toronto, ON</p>
+              <p class="timeline-desc">
+                Moved stored passwords to bcrypt at login time using versioned hashes in Java backend services,
+                so active users did not need forced resets; validated the migration with QA. Added shared caching
+                and incremental updates for market-chart data.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2017 &ndash; 2021</div>
+              <h3 class="timeline-role">BEng, Computer Engineering | York University</h3>
+              <p class="timeline-loc">Toronto, ON</p>
+              <p class="timeline-desc">
+                Lassonde School of Engineering, including embedded C and FPGA/Verilog coursework.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="skills-column">
+          <h2 class="section-title">Technical stack</h2>
+          <dl class="stack-list">
+            <div class="stack-group">
+              <dt>Languages</dt>
+              <dd>C# for production services, Python for evaluation and automation, Java; TypeScript, JavaScript, HTML, SQL</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Distributed Systems</dt>
+              <dd>Ingestion pipelines, live query paths, multi-region storage, compliance deletion, observability, and service reliability</dd>
+            </div>
+            <div class="stack-group">
+              <dt>AI &amp; Evaluation</dt>
+              <dd>MCP, Declarative Agents, enterprise search, semantic chunking, and LLM evaluation analysis</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Production Cloud</dt>
+              <dd>Azure, distributed service integrations, Kusto monitoring, and production on-call</dd>
+            </div>
+            <div class="stack-group">
+              <dt>Personal Project Stack</dt>
+              <dd>Google Cloud (Cloud Run, Pub/Sub, Cloud SQL, GCS), PostgreSQL/pgvector, Terraform, Docker, React</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
     <section id="projects" class="section section-bordered">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Featured projects</h2>
             <p class="section-subtitle">
-              Public repositories and shipped builds spanning cloud RAG architecture, mobile apps, and 3D spatial computing.
+              Work outside Microsoft: a cloud RAG app, a mobile app I published, and a university VR capstone.
             </p>
           </div>
           <a href="https://github.com/OmarYM?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">All GitHub repositories</a>
@@ -124,7 +209,7 @@
           <div class="project-hero-content">
             <div class="project-header-line">
               <h3 class="project-title">GCP RAG Playground</h3>
-              <span class="project-year">2026</span>
+              <span class="project-year">Personal project &middot; 2026</span>
             </div>
             <p class="project-summary">
               A personal retrieval-augmented generation (RAG) application for uploading documents and asking
@@ -171,7 +256,7 @@
                 <span class="dot"></span>
                 <span class="dot"></span>
                 <span class="dot"></span>
-                <span class="browser-url">github.com/OmarYM/gcp-rag-playground</span>
+                <span class="browser-url">gcp-rag-playground &middot; local run</span>
               </div>
               <a
                 href="assets/gcp-rag-playground.png"
@@ -205,7 +290,7 @@
             <div class="project-card-content">
               <div class="project-header-line">
                 <h3 class="project-title">ScheduleTime</h3>
-                <span class="project-year">Mobile app &middot; Flutter</span>
+                <span class="project-year">Personal mobile app &middot; Flutter</span>
               </div>
               <p class="project-summary">
                 A student scheduling app I built and previously published on iOS and Android. It helps students
@@ -253,12 +338,11 @@
             <div class="project-card-content">
               <div class="project-header-line">
                 <h3 class="project-title">VR Architectural Showroom</h3>
-                <span class="project-year">3D / Spatial Prototype</span>
+                <span class="project-year">University capstone &middot; Unity</span>
               </div>
               <p class="project-summary">
                 A two-person Unity/C# tile-showroom capstone at York University. I built most of the core prototype,
-                including project setup, SteamVR integration, and tile-placement interactions. My teammate focused
-                on the UI and buttons.
+                including project setup, SteamVR integration, and tile-placement interactions. My teammate built the UI.
               </p>
               <div class="tag-list">
                 <span class="tag">Unity</span>
@@ -267,7 +351,7 @@
               </div>
               <div class="project-links-inline">
                 <a href="https://github.com/OmarYM/Virtual-Showroom" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a>
-                <span class="muted-label">ENG 4000 Capstone | York University</span>
+                <span class="muted-label">ENG 4000 capstone, York University</span>
               </div>
             </div>
             <figure class="project-media-block">
@@ -301,86 +385,13 @@
       </div>
     </section>
 
-    <!-- Experience & Technical Stack -->
-    <section id="experience" class="section section-bordered">
-      <div class="container experience-layout">
-        <div class="experience-column">
-          <h2 class="section-title">Experience</h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-meta">Sept 2022 &ndash; Present</div>
-              <h3 class="timeline-role">Software Engineer II | Microsoft</h3>
-              <p class="timeline-loc">Redmond, WA</p>
-              <p class="timeline-desc">
-                Building C# backend services and Copilot search integrations, with Python tooling for evaluation
-                analysis. My work includes live query-path operations, production incident response, and staged rollouts.
-              </p>
-              <ul class="timeline-highlights">
-                <li>Built an MCP server and AI testing agent used by 10+ teams, with extensible setup, diagnostic, and functional-test workflows.</li>
-                <li>Contributed to the original SharePoint/Copilot Declarative Agents implementation, integrating live search and retrieval with the orchestrator.</li>
-                <li>Raised observed ingestion availability from below 95% to 99.9% through service fixes, throttling, partner-team remediation, and monitoring. This metric is 2xx / (2xx + 5xx).</li>
-                <li>Implemented multi-region deletion reconciliation supporting a 28-day requirement, and integrated existing Information Barrier policies into search security trimming.</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-meta">Sept 2021 &ndash; Aug 2022</div>
-              <h3 class="timeline-role">Software Developer | Bank of Montreal</h3>
-              <p class="timeline-loc">Contract &middot; Toronto, ON</p>
-              <p class="timeline-desc">
-                Implemented login-time bcrypt credential migration using versioned storage in Java backend services,
-                working with QA to validate migration without forced password resets for active users. Added shared
-                caching and incremental updates for market-chart data.
-              </p>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-meta">2017 &ndash; 2021</div>
-              <h3 class="timeline-role">BEng, Computer Engineering | York University</h3>
-              <p class="timeline-loc">Toronto, ON</p>
-              <p class="timeline-desc">
-                Lassonde School of Engineering. Coursework included C-based sensor and robotics projects and a
-                basic CPU implemented on an FPGA in Verilog.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <aside class="skills-column">
-          <h2 class="section-title">Technical stack</h2>
-          <dl class="stack-list">
-            <div class="stack-group">
-              <dt>Languages</dt>
-              <dd>C# (primary production backend), Python (evaluation and automation), Java; TypeScript, JavaScript, HTML, SQL</dd>
-            </div>
-            <div class="stack-group">
-              <dt>Distributed Systems</dt>
-              <dd>High-throughput ingestion, multi-region storage, data compliance, observability, and service reliability</dd>
-            </div>
-            <div class="stack-group">
-              <dt>AI &amp; Evaluation</dt>
-              <dd>MCP, Declarative Agents, enterprise search, semantic chunking, and LLM evaluation analysis</dd>
-            </div>
-            <div class="stack-group">
-              <dt>Production Cloud</dt>
-              <dd>Azure, distributed service integrations, Kusto monitoring, and production on-call</dd>
-            </div>
-            <div class="stack-group">
-              <dt>Personal Project Stack</dt>
-              <dd>Google Cloud (Cloud Run, Pub/Sub, Cloud SQL, GCS), PostgreSQL/pgvector, Terraform, Docker, React</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
     <!-- Contact -->
     <section id="contact" class="section section-bordered contact-section">
       <div class="container contact-inner">
         <div>
           <h2 class="section-title">Get in touch</h2>
           <p class="section-subtitle">
-            Based in Seattle, WA. Open to connecting on distributed systems, AI infrastructure, and engineering opportunities.
+            Based in Seattle, WA. Open to backend, distributed systems, AI platform, and developer tools roles.
           </p>
         </div>
         <div class="contact-actions">

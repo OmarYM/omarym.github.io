@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Omar Mohamud | Backend systems, AI retrieval, developer tools</title>
+  <desc id="description">Software Engineer II at Microsoft. AI testing and MCP tools adopted by more than ten teams, test-environment setup reduced to about twenty minutes, and observed ingestion availability of 99.9 percent.</desc>
+  <defs>
+    <radialGradient id="glow" cx="100%" cy="0%" r="100%">
+      <stop offset="0" stop-color="#1c3554"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#334155" stroke-opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="640" width="560" height="630" fill="url(#grid)"/>
+  <rect x="72" y="63" width="18" height="18" rx="3" fill="#5ba4f5"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#eef2f6">
+    <text x="106" y="83" font-size="28" font-weight="700" letter-spacing="1">OMAR MOHAMUD</text>
+    <text x="72" y="141" font-size="21" fill="#a8b7ca">Software Engineer II at Microsoft</text>
+    <text x="72" y="241" font-size="68" font-weight="700" letter-spacing="-2">Backend systems.</text>
+    <text x="72" y="320" font-size="62" font-weight="700" letter-spacing="-2" fill="#5ba4f5">AI retrieval. Developer tools.</text>
+    <path d="M72 380H1128" stroke="#334155"/>
+    <path d="M414 416V540M778 416V540" stroke="#334155"/>
+    <g font-size="48" font-weight="700">
+      <text x="72" y="460" fill="#5ba4f5">10+ teams</text>
+      <text x="446" y="460">~20 min</text>
+      <text x="810" y="460">99.9%</text>
+    </g>
+    <g font-size="20" fill="#a8b7ca">
+      <text x="72" y="501">AI testing agent + MCP server</text>
+      <text x="446" y="501">Test-environment setup</text>
+      <text x="446" y="531">Down from 1&#x2013;2 days</text>
+      <text x="810" y="501">Observed ingestion</text>
+      <text x="810" y="531">availability</text>
+    </g>
+    <g font-size="19" fill="#a8b7ca">
+      <text x="72" y="591">omarym.github.io</text>
+      <text x="1128" y="591" text-anchor="end">Seattle, WA</text>
+    </g>
+  </g>
+</svg>
